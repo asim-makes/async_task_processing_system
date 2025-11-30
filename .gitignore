@@ -1,0 +1,9 @@
+.venv
+venv
+.env
+.terraform/
+*.tfstate.*
+.tfstate.
+.terraform.lock.hcl
+*.tfvars
+__pycache__

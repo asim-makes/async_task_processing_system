@@ -1,0 +1,14 @@
+1) Test POST job
+    curl -X POST http://localhost:5000/jobs \
+    -H "Content-Type: application/json" \
+    -d '{"task": "process_items", "payload": {"items": [1,2,3]}}'
+
+2) List S3 buckets
+    aws s3 ls
+
+3) List SQS queue
+    aws sqs list-queues
+    aws sqs get-queue-url --queue-name <queue_name>
+
+4) List DynamoDB
+    aws dynamodb list-tables

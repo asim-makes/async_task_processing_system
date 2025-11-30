@@ -1,0 +1,4 @@
+- status (Type: S)
+- task (Type: S)
+- payload (Type: M)
+- created_at (Type: S)
