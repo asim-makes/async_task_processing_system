@@ -1,0 +1,82 @@
+services:
+    job-api:
+        build:
+            context: ./job-api
+            dockerfile: Dockerfile.jobapi
+        depends_on:
+            localstack_sqs:
+                condition: service_started
+            local_dynamodb:
+                condition: service_healthy
+            local_s3:
+                condition: service_started
+        environment:
+            SQS_QUEUE_URL: http://localstack_sqs:4566
+            DYNAMODB_ENDPOINT_URL: http://local_dynamodb:8000
+            S3_ENDPOINT_URL: http://local_s3:9000
+            AWS_REGION: us-east-1
+            AWS_ACCESS_KEY_ID: test
+            AWS_SECRET_ACCESS_KEY: test
+        ports:
+            - "8080:8080"
+    worker:
+        build:
+            context: ./worker
+            dockerfile: Dockerfile.worker
+        depends_on:
+            localstack_sqs:
+                condition: service_started
+            local_dynamodb:
+                condition: service_healthy
+            local_s3:
+                condition: service_started
+        environment:
+            SQS_QUEUE_URL: http://localstack_sqs:4566
+            DYNAMODB_ENDPOINT_URL: http://local_dynamodb:8000
+            S3_ENDPOINT_URL: http://local_s3:9000
+            AWS_REGION: us-east-1
+            AWS_ACCESS_KEY_ID: test
+            AWS_SECRET_ACCESS_KEY: test
+
+    localstack_sqs:
+        container_name: localstack_sqs
+        image: localstack/localstack:latest
+        ports:
+            - "4566:4566"
+        environment:
+            - SERVICES=sqs
+            - DEFAULT_REGION=us-east-1
+            - AWS_ACCESS_KEY_ID=test
+            - AWS_SECRET_ACCESS_KEY=test
+            - AWS_DEFAULT_REGION=us-east-1
+        volumes:
+            - "${TMPDIR:-/tmp/localstack}:/tmp/localstack"
+            - "/var/run/docker.sock:/var/run/docker.sock"
+
+    local_dynamodb:
+        container_name: local_dynamodb
+        image: amazon/dynamodb-local:latest
+        ports:
+            - "8000:8000"
+        command: "-jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data"
+        volumes:
+          - ./dynamodb-data:/home/dynamodblocal/data
+        healthcheck:
+          test: ["CMD-SHELL", "curl -f http://localhost:8000 || exit 1"]
+          interval: 30s
+          timeout: 10s
+          retries: 3
+
+    local_s3:
+        container_name: local_s3
+        image: quay.io/minio/minio:latest
+        ports:
+        - "9000:9000"
+        - "9001:9001"
+        environment:
+        MINIO_ROOT_USER: minioadmin
+        MINIO_ROOT_PASSWORD: minioadmin
+        volumes:
+        - ./minio_data:/data
+        command: server --console-address ":9001" /data
+        restart: always

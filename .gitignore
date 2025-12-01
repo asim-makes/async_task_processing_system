@@ -7,3 +7,5 @@ venv
 .terraform.lock.hcl
 *.tfvars
 __pycache__
+**/*.tfstate
+**/*.tfstate.*

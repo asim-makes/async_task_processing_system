@@ -5,24 +5,26 @@ import os
 _dynamodb_clients = {}
 
 def get_dynamodb_table(table_name: str, region: str = 'us-east-1'):
-    key = f"{table_name}:{region}"
+    endpoint_url = current_app.config.get('DYNAMODB_ENDPOINT_URL')
+    aws_access_key_id = current_app.config.get('AWS_ACCESS_KEY_ID')
+    aws_secret_access_key = current_app.config.get('AWS_SECRET_ACCESS_KEY')
+
+    key = f"{table_name}:{region}:{endpoint_url}"
     if key in _dynamodb_clients:
         return _dynamodb_clients[key]
 
-    session = boto3.session.Session()
-    cfg = Config(region_name=region)
-    dynamodb = session.resource('dynamodb', config=cfg)
+    session = boto3.session.Session(
+        aws_access_key_id=aws_access_key_id,
+        aws_secret_access_key=aws_secret_access_key,
+        region_name=region
+    )
+
+    dynamodb = session.resource(
+        'dynamodb',
+        endpoint_url=endpoint_url,
+        config=Config(region_name=region)
+    )
+
     table = dynamodb.Table(table_name)
-
-    # --- TEMPORARY DEBUG LINE ---
-    # try:
-    #     table.load() # Forces a DescribeTable call
-    #     print(f"DynamoDB Table '{table_name}' loaded successfully. Status: {table.table_status}")
-    # except Exception as e:
-    #     print(f"FATAL BOTO3 ERROR: Failed to load table metadata: {e}")
-    #     raise # Re-raise the exception to see the raw Boto3 error
-    # -----------------------------
-
-
     _dynamodb_clients[key] = table
     return table

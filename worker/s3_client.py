@@ -8,7 +8,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-s3 = boto3.client("s3", region_name=os.environ["AWS_REGION"])
+s3_endpoint = os.environ.get("S3_ENDPOINT_URL")
+
+s3 = boto3.client(
+        "s3",
+        region_name=os.environ["AWS_REGION"],
+        endpoint_url=s3_endpoint
+    )
+
 BUCKET = os.environ["S3_BUCKET"]
 
 def upload_result(job_id, result_dict):

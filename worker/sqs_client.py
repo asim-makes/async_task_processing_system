@@ -7,8 +7,19 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+sqs_endpoint = os.environ.get("SQS_ENDPOINT_URL")
+aws_access_key = os.environ.get("AWS_ACCESS_KEY_ID")
+aws_secret_key = os.environ.get("AWS_SECRET_ACCESS_KEY")
+
+sqs = boto3.client(
+    "sqs",
+    region_name=os.environ["AWS_REGION"],
+    endpoint_url=sqs_endpoint,
+    aws_access_key_id=aws_access_key,
+    aws_secret_access_key=aws_secret_key
+)
+
 QUEUE_URL = os.environ["SQS_QUEUE_URL"]
-sqs = boto3.client("sqs", region_name=os.environ["AWS_REGION"])
 
 def get_message():
     response = sqs.receive_message(
