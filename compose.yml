@@ -14,7 +14,7 @@ services:
             - jobapi.env
         restart: on-failure
         ports:
-            - "8080:8080"
+            - "8080:5000"
     worker:
         build:
             context: ./worker

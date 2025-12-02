@@ -17,3 +17,10 @@
 
     docker exec localstack awslocal sqs list-queues
     docker exec localstack awslocal s3 ls
+
+
+6) Test POST job for local testing
+
+     curl -X POST http://localhost:8080/jobs \
+        -H "Content-Type: application/json" \
+        -d '{"task": "generate_report_for_user_42"}'

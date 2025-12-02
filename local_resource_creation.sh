@@ -1,4 +1,4 @@
-docker exec localstack_sqs awslocal sqs create-queue --queue-name JobQueue
+docker exec localstack awslocal sqs create-queue --queue-name JobQueue
 
 docker exec localstack awslocal dynamodb create-table \
     --table-name JobsTable \

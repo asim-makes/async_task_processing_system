@@ -1,5 +1,6 @@
 import boto3
 from botocore.config import Config
+from flask import current_app
 import os
 
 _dynamodb_clients = {}
