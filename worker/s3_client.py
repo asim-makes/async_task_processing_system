@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 
 s3_endpoint = os.environ.get("S3_ENDPOINT_URL")
 

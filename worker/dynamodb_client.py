@@ -5,7 +5,7 @@ import logging
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 
 dynamodb_endpoint = os.environ.get("DYNAMODB_ENDPOINT_URL")
 aws_access_key = os.environ.get("AWS_ACCESS_KEY_ID")

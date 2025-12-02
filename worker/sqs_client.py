@@ -5,15 +5,16 @@ import boto3
 from botocore.exceptions import ClientError
 from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 
 sqs_endpoint = os.environ.get("SQS_ENDPOINT_URL")
 aws_access_key = os.environ.get("AWS_ACCESS_KEY_ID")
 aws_secret_key = os.environ.get("AWS_SECRET_ACCESS_KEY")
+aws_region = os.environ.get("AWS_REGION")
 
 sqs = boto3.client(
     "sqs",
-    region_name=os.environ["AWS_REGION"],
+    region_name=aws_region,
     endpoint_url=sqs_endpoint,
     aws_access_key_id=aws_access_key,
     aws_secret_access_key=aws_secret_key
